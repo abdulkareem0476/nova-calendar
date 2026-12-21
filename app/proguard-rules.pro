@@ -1,0 +1,1 @@
+-keep class net.fortuna.ical4j.** { *; }
