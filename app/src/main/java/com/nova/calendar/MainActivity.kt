@@ -2,6 +2,7 @@ package com.nova.calendar
 
 import android.os.Bundle
 import androidx.activity.ComponentActivity
+import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.result.contract.ActivityResultContracts
@@ -14,11 +15,13 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.backdropBlur
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import io.github.nadeemiqbal.liquidglass.liquidGlass
+import io.github.nadeemiqbal.liquidglass.liquidGlassSource
+import io.github.nadeemiqbal.liquidglass.rememberLiquidGlassState
 import java.text.SimpleDateFormat
 import java.util.*
 
@@ -52,6 +55,9 @@ fun NovaCalendarTheme(content: @Composable () -> Unit) {
 fun NovaCalendarScreen() {
     var events by remember { mutableStateOf<List<IcsEvent>>(emptyList()) }
 
+    val contentResolver = LocalContext.current.contentResolver
+    val glass = rememberLiquidGlassState()
+
     val picker = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.OpenDocument()
     ) { uri ->
@@ -63,7 +69,7 @@ fun NovaCalendarScreen() {
     }
 
     Box(Modifier.fillMaxSize()) {
-        ShootingStarsBackground(Modifier.fillMaxSize())
+        ShootingStarsBackground(Modifier.fillMaxSize().liquidGlassSource(glass))
 
         Column(
             Modifier
@@ -75,8 +81,9 @@ fun NovaCalendarScreen() {
             Box(
                 Modifier
                     .fillMaxWidth()
-                    .backdropBlur(24.dp, shape = RoundedCornerShape(28.dp))
                     .liquidGlass(
+                        state = glass,
+                        blurRadius = 24.dp,
                         shape = RoundedCornerShape(28.dp),
                         tint = Color(0xFF1A2238).copy(alpha = 0.35f)
                     )
@@ -134,7 +141,6 @@ fun EventCard(event: IcsEvent) {
     Box(
         Modifier
             .fillMaxWidth()
-            .backdropBlur(18.dp, shape = RoundedCornerShape(22.dp))
             .background(
                 Brush.horizontalGradient(
                     listOf(

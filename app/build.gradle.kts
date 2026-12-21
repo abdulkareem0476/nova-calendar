@@ -30,13 +30,6 @@ android {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
     }
-
-    packaging {
-        resources.excludes += setOf(
-            "META-INF/DEPENDENCIES",
-            "META-INF/LICENSE*"
-        )
-    }
 }
 
 kotlin {
@@ -57,6 +50,4 @@ dependencies {
 
     implementation("io.github.nadeemiqbal:liquid-glass:0.2.3")
 
-    implementation("org.mnode.ical4j:ical4j:4.3.0")
-    implementation("com.github.bitfireAT:ical4android:4.4.0")
 }
